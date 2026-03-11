@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Два пончика и чашка кофе | Специализированная кофейня</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Переменные и сброс настроек */
+        :root {
+            --dark-coffee: #3E2723;
+            --medium-coffee: #5D4037;
+            --accent-brown: #8D6E63;
+            --cream: #FFF8E1;
+            --soft-white: #FFFBFA;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-coffee);
+            background-color: var(--soft-white);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Навигация */
+        header {
+            background-color: rgba(255, 248, 225, 0.95);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-coffee);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-brown);
+        }
+
+        /* Главный раздел (Hero) */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            background-color: var(--accent-brown);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-coffee);
+            transform: translateY(-3px);
+        }
+
+        /* О компании */
+        .about {
+            padding: 5rem 10%;
+            background-color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-content { flex: 1; }
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-coffee);
+        }
+
+        /* Меню */
+        .menu {
+            padding: 5rem 10%;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item h3 { margin-bottom: 0.5rem; }
+        .menu-item p { font-size: 0.9rem; color: #666; }
+        .price {
+            display: block;
+            margin-top: 1rem;
+            font-weight: bold;
+            color: var(--accent-brown);
+            font-size: 1.2rem;
+        }
+
+        /* Контакты */
+        .contact {
+            padding: 5rem 10%;
+            background-color: var(--dark-coffee);
+            color: var(--cream);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h2 { margin-bottom: 1.5rem; }
+        .contact-details div {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #2b1b17;
+            color: #8d6e63;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .about { flex-direction: column; padding: 3rem 5%; }
+            .about-image { width: 100%; height: 300px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="logo">🍩 Два пончика</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный раздел -->
+    <section class="hero" id="home">
+        <h1>Идеальная пара для вашего утра</h1>
+        <p>Насладитесь свежеобжаренным кофе и нашими легендарными пончиками, приготовленными с любовью по семейным рецептам.</p>
+        <button class="cta-button">Заказать доставку</button>
+    </section>
+
+    <!-- О компании -->
+    <section class="about" id="about">
+        <div class="about-image"></div>
+        <div class="about-content">
+            <h2 class="section-title">Наша история</h2>
+            <p>Всё началось с простой идеи: создать место, где аромат свежей выпечки встречается с искусством бариста. В «Двух пончиках» мы верим, что счастье — это теплый глазированный пончик и правильно сваренный капучино.</p>
+            <br>
+            <p>Мы используем только органические зерна и натуральные ингредиенты для наших десертов. Заходите к нам за вдохновением!</p>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu" id="menu">
+        <h2 class="section-title">Наши хиты</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1544787210-2211d44b5642?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Кофе">
+                <h3>Фирменный Латте</h3>
+                <p>Нежная молочная пенка и секретный карамельный сироп.</p>
+                <span class="price">250 ₽</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1533591380348-14193f1de18f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Пончик">
+                <h3>Шоколадный Дуэт</h3>
+                <p>Пара пончиков с бельгийским шоколадом и крошкой фундука.</p>
+                <span class="price">190 ₽</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Капучино">
+                <h3>Классический Капучино</h3>
+                <p>Баланс крепости арабики и мягкости молока.</p>
+                <span class="price">210 ₽</span>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Пончик">
+                <h3>Ягодный взрыв</h3>
+                <p>Пончик с натуральной малиновой начинкой и сахарной пудрой.</p>
+                <span class="price">110 ₽</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact" id="contact">
+        <div class="contact-info">
+            <h2>Где нас найти?</h2>
+            <div class="contact-details">
+                <div>📍 ул. Кофейная, д. 15, Москва</div>
+                <div>📞 +7 (999) 123-45-67</div>
+                <div>✉️ hello@twodonuts.ru</div>
+            </div>
+        </div>
+        <div class="contact-hours">
+            <h2>Часы работы</h2>
+            <div class="contact-details">
+                <div>Будни: 08:00 — 21:00</div>
+                <div>Выходные: 09:00 — 22:00</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Специализированная кофейня «Два пончика и чашка кофе». Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
